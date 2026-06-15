@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <style type="text/css">
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #121212; /* Match WPF background */
+        }
+        #container {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script>
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' }});
+        require(['vs/editor/editor.main'], function() {
+            window.editor = monaco.editor.create(document.getElementById('container'), {
+                value: 'print("Hello, world!");',
+                language: 'lua',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                minimap: { enabled: true },
+                fontSize: 14,
+                fontFamily: 'Consolas',
+                scrollBeyondLastLine: false,
+                smoothScrolling: true,
+                cursorBlinking: 'smooth',
+                cursorSmoothCaretAnimation: true,
+                renderLineHighlight: 'none',
+                contextmenu: true,
+                folding: true,
+                wordWrap: 'off'
+            });
+
+            // Theme customization to match "Natural Black"
+            monaco.editor.defineTheme('potassium-dark', {
+                base: 'vs-dark',
+                inherit: true,
+                rules: [
+                    { token: '', background: '121212' }
+                ],
+                colors: {
+                    'editor.background': '#121212',
+                    'editor.lineHighlightBackground': '#1E1E1E'
+                }
+            });
+            monaco.editor.setTheme('potassium-dark');
+        });
+
+        function GetText() {
+            return window.editor.getValue();
+        }
+
+        function SetText(text) {
+            window.editor.setValue(text);
+        }
+        
+        function SetSetting(name, value) {
+             if (window.editor) {
+                 var options = {};
+                 if (name === "minimap") options.minimap = { enabled: value };
+                 if (name === "smoothCursor") options.cursorSmoothCaretAnimation = value;
+                 if (name === "smoothScrolling") options.smoothScrolling = value;
+                 if (name === "folding") options.folding = value;
+                 if (name === "wordWrap") options.wordWrap = value ? 'on' : 'off';
+                 if (name === "fontLigatures") options.fontLigatures = value;
+                 
+                 window.editor.updateOptions(options);
+             }
+        }
+    </script>
+</body>
+</html>
